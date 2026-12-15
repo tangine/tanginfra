@@ -1,0 +1,13 @@
+required:
+  feature:
+    config: "environment variable config lookup (ported from ssac pkg/config)"
+    mail: "SMTP mail sending (ported from ssac pkg/mail)"
+    queue: "background job queue publish/subscribe (ported from ssac pkg/queue)"
+    google: "Google ID token: tokeninfo lookup and claims validation (from nisabit internal/external, internal/googleauth)"
+  type:
+    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    engine: "core evaluation logic"
+    util: "shared utility"
+    rule: "individual judgment rule function"
+    interface: "Go interface definition"
+    adapter: "HTTP middleware adapter (net/http)"
