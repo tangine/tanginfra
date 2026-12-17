@@ -27,12 +27,12 @@ func checkClaims(info map[string]any, clientID string) (map[string]any, error) {
 	ctx.Set("tokeninfo", info)
 	ctx.Set("client-id", clientID)
 	ctx.Set("now", time.Now().Unix())
-	results, err := claimsGraph.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+	verdict, _, trace, err := claimsGraph.EvaluateTrace(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if results[0].Verdict <= 0 {
-		return nil, firstRebuttal(results[0].Trace)
+	if verdict <= 0 {
+		return nil, firstRebuttal(trace)
 	}
 	sub, email, at, _ := identityParts(claim(info, "sub"), claim(info, "email"))
 	name := strings.TrimSpace(claim(info, "name"))
