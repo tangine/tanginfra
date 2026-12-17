@@ -3,7 +3,6 @@
 package mail
 
 import (
-	"log/slog"
 	"net/url"
 
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
@@ -45,17 +44,13 @@ func SendAccountMail(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	cfg, ok := loadSMTPConfig(defaultFrom, defaultBase)
+	cfg, _ := loadSMTPConfig(defaultFrom, defaultBase)
 	link := cfg.base + linkPath + "?token=" + url.QueryEscape(token)
 	body, err := renderBody(src, map[string]any{"link": link, "token": token})
 	if err != nil {
 		return err
 	}
 	if to == "" || token == "" {
-		return backing.Set(ctx, "accepted", true)
-	}
-	if !ok {
-		slog.Info("mail delivery disabled: SMTP_HOST is not set", "purpose", purpose)
 		return backing.Set(ctx, "accepted", true)
 	}
 	deliver(cfg, to, subject, body, purpose)

@@ -15,10 +15,14 @@ import (
 // kind and not returned, so the caller's response does not reveal whether
 // the address exists or delivery worked. The body is never logged.
 func deliver(cfg smtpConfig, to, subject, body, kind string) {
+	if cfg.host == "" {
+		slog.Info("mail delivery disabled: SMTP_HOST is not set", "kind", kind)
+		return
+	}
 	auth := smtp.PlainAuth("", os.Getenv("SMTP_USERNAME"), os.Getenv("SMTP_PASSWORD"), cfg.host)
 	msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\n\r\n%s", cfg.from, to, mime.BEncoding.Encode("utf-8", subject), body)
 	addr := fmt.Sprintf("%s:%d", cfg.host, cfg.port)
 	if err := smtp.SendMail(addr, auth, cfg.from, []string{to}, []byte(msg)); err != nil {
-		slog.Error("mail delivery failed", "kind", kind, "err", err)
+		slog.Error("mail delivery failed", "kind", kind, "error_type", fmt.Sprintf("%T", err))
 	}
 }

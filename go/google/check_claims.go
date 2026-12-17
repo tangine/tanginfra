@@ -4,9 +4,8 @@ package google
 
 import (
 	"errors"
-	"strings"
+
 	"time"
-	"unicode/utf8"
 
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
@@ -35,12 +34,6 @@ func checkClaims(info map[string]any, clientID string) (map[string]any, error) {
 		return nil, firstRebuttal(trace)
 	}
 	sub, email, at, _ := identityParts(claim(info, "sub"), claim(info, "email"))
-	name := strings.TrimSpace(claim(info, "name"))
-	if name == "" {
-		name = email[:at]
-	}
-	if utf8.RuneCountInString(name) > 100 {
-		name = string([]rune(name)[:100])
-	}
+	name := displayName(claim(info, "name"), email[:at])
 	return map[string]any{"sub": sub, "email": email, "display-name": name}, nil
 }

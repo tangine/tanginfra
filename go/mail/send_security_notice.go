@@ -3,8 +3,6 @@
 package mail
 
 import (
-	"log/slog"
-
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
@@ -36,16 +34,12 @@ func SendSecurityNotice(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	cfg, ok := loadSMTPConfig(defaultFrom, defaultBase)
+	cfg, _ := loadSMTPConfig(defaultFrom, defaultBase)
 	body, err := renderBody(src, map[string]any{"base": cfg.base, "detail": detail})
 	if err != nil {
 		return err
 	}
 	if to == "" {
-		return nil
-	}
-	if !ok {
-		slog.Info("mail delivery disabled: SMTP_HOST is not set", "kind", kind)
 		return nil
 	}
 	deliver(cfg, to, subject, body, kind)
