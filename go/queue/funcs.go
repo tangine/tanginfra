@@ -1,11 +1,11 @@
 //ff:type feature=queue type=model
-//ff:what Funcs — the queue package's TANGO-callable functions (Publish)
+//ff:what Funcs — the queue package's TANGDOWN-callable functions (Publish)
 package queue
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"Publish": {Fn: Publish, Usage: `
 in:
   topic: string

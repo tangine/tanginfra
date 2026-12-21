@@ -28,7 +28,7 @@ Google 로그인 ID 토큰 확인 do 패키지. nisabit `internal/external.Fetch
 - `email-verified` = `"true"`(정확히)
 - `sub`가 비지 않고, `email`에 `@` 앞뒤가 있고, 둘 다 255바이트 이하
 
-판정은 toulmin 그래프(`newClaimsGraph`)다. 일반 규칙 `googleVouches`(Google이 토큰을 확인해 주었다)를 반박 규칙 `audienceMismatch`·`unexpectedIssuer`·`invalidExp`·`tokenExpired`·`emailNotVerified`·`missingIdentity`가 공격한다. 여럿이 성립하면 이 선언 순서로 앞의 것의 오류를 낸다.
+판정은 tangine 그래프(`newClaimsGraph`)다. 일반 규칙 `googleVouches`(Google이 토큰을 확인해 주었다)를 반박 규칙 `audienceMismatch`·`unexpectedIssuer`·`invalidExp`·`tokenExpired`·`emailNotVerified`·`missingIdentity`가 공격한다. 여럿이 성립하면 이 선언 순서로 앞의 것의 오류를 낸다.
 
 `google` 키: `sub`(계정 식별자 — 이메일이 아니다), `email`(소문자), `display-name`(`name`, 없으면 이메일의 `@` 앞, 100글자로 자름).
 

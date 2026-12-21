@@ -2,11 +2,11 @@
 //ff:what googleVouches — rule: Google tokeninfo 가 토큰을 확인해 주었다 (claims 판정 그래프의 일반 규칙, 늘 +1)
 package google
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // googleVouches is the general rule of the claims graph: FetchTokeninfo got
 // an answer from Google, so the identity is accepted unless a counter rule
 // (audience, issuer, exp, email_verified, identity shape) rebuts it.
-func googleVouches(toulmin.Context, toulmin.Backing) (float64, any) {
+func googleVouches(tangine.Context, tangine.Backing) (float64, any) {
 	return 1, nil
 }

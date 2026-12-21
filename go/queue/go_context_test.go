@@ -1,16 +1,16 @@
 //ff:type feature=queue type=model
-//ff:what goContext — test toulmin Context that is also a context.Context (host request context)
+//ff:what goContext — test tangine Context that is also a context.Context (host request context)
 package queue
 
 import (
 	"context"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-// goContext is a toulmin Context that also implements context.Context, the
-// way a host hands its request context to do functions (toulmin.GoContext).
+// goContext is a tangine Context that also implements context.Context, the
+// way a host hands its request context to do functions (tangine.GoContext).
 type goContext struct {
 	context.Context
-	*toulmin.MapContext
+	*tangine.MapContext
 }

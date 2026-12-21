@@ -5,7 +5,7 @@ package google
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestClaimsFact covers claimsFact with a tokeninfo map, without one, and
@@ -23,7 +23,7 @@ func TestClaimsFact(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			if c.set {
 				ctx.Set("tokeninfo", c.info)
 			}

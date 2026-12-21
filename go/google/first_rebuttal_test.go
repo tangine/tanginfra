@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestFirstRebuttal covers firstRebuttal: the first activated counter with
@@ -16,16 +16,16 @@ func TestFirstRebuttal(t *testing.T) {
 	first, second := errors.New("first"), errors.New("second")
 	cases := []struct {
 		name  string
-		trace []toulmin.TraceEntry
+		trace []tangine.TraceEntry
 		want  string
 	}{
 		{"empty trace", nil, "google: claims rejected"},
-		{"skipped entries", []toulmin.TraceEntry{
+		{"skipped entries", []tangine.TraceEntry{
 			{Role: "rule", Activated: true, Evidence: first},
 			{Role: "counter", Activated: false, Evidence: first},
 			{Role: "counter", Activated: true, Evidence: "text"},
 		}, "google: claims rejected"},
-		{"first activated counter", []toulmin.TraceEntry{
+		{"first activated counter", []tangine.TraceEntry{
 			{Role: "counter", Activated: false, Evidence: second},
 			{Role: "counter", Activated: true, Evidence: first},
 			{Role: "counter", Activated: true, Evidence: second},

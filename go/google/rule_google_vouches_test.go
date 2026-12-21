@@ -5,12 +5,12 @@ package google
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestGoogleVouches covers googleVouches' single branch.
 func TestGoogleVouches(t *testing.T) {
-	if got, ev := googleVouches(toulmin.NewContext(), nil); got != 1 || ev != nil {
+	if got, ev := googleVouches(tangine.NewContext(), nil); got != 1 || ev != nil {
 		t.Errorf("googleVouches = (%v, %v), want (1, nil)", got, ev)
 	}
 }

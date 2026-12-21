@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestEmailNotVerified covers both branches of emailNotVerified.
@@ -21,7 +21,7 @@ func TestEmailNotVerified(t *testing.T) {
 		{"upper case", map[string]any{"email-verified": "TRUE"}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		got, ev := emailNotVerified(ctx, nil)
 		want := "<nil>"

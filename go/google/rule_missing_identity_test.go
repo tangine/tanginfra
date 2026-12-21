@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestMissingIdentity covers both branches of missingIdentity.
@@ -21,7 +21,7 @@ func TestMissingIdentity(t *testing.T) {
 		{"bad email", map[string]any{"sub": "1", "email": "a"}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		got, ev := missingIdentity(ctx, nil)
 		want := "<nil>"

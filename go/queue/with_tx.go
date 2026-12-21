@@ -5,8 +5,8 @@ package queue
 import "context"
 
 // WithTx returns a copy of ctx carrying tx, the caller's open transaction.
-// When the toulmin Context passed to the Publish do is (or wraps, see
-// toulmin.GoContext) a context.Context derived from the result, Publish
+// When the tangine Context passed to the Publish do is (or wraps, see
+// tangine.GoContext) a context.Context derived from the result, Publish
 // enqueues through Backend.PublishTx inside tx instead of Backend.Publish, so
 // a rollback also cancels the message (outbox atomicity). tx is
 // driver-neutral like PublishTx's; a nil tx means no transaction.

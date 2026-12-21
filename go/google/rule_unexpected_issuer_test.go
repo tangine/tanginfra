@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestUnexpectedIssuer covers every branch of unexpectedIssuer.
@@ -22,7 +22,7 @@ func TestUnexpectedIssuer(t *testing.T) {
 		{"other issuer", map[string]any{"iss": "evil.example"}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		got, ev := unexpectedIssuer(ctx, nil)
 		want := "<nil>"

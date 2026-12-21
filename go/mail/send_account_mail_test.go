@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSendAccountMail(t *testing.T) {
@@ -16,13 +16,13 @@ func TestSendAccountMail(t *testing.T) {
 	t.Setenv("SMTP_PORT", strconv.FormatInt(port, 10))
 	t.Setenv("MAIL_FROM", "")
 	t.Setenv("APP_BASE_URL", "http://web.test/")
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
-	base := toulmin.Backing{in("subject", "[앱] 비밀번호 재설정"), in("link-path", "/reset-password"), in("body", "열어 주세요.\r\n\r\n{{.link}}\r\n\r\ntoken: {{.token}}\r\n"),
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
+	base := tangine.Backing{in("subject", "[앱] 비밀번호 재설정"), in("link-path", "/reset-password"), in("body", "열어 주세요.\r\n\r\n{{.link}}\r\n\r\ntoken: {{.token}}\r\n"),
 		in("purpose", "password_reset"), in("default-from", "no-reply@x.test"), in("default-base-url", "http://localhost:5173"),
-		toulmin.OutSpec{Name: "accepted", Path: []string{"sent"}}}
+		tangine.OutSpec{Name: "accepted", Path: []string{"sent"}}}
 	send := func(to, token string) bool {
-		ctx := toulmin.NewContext()
-		if err := SendAccountMail(ctx, append(toulmin.Backing{in("to", to), in("token", token)}, base...)); err != nil {
+		ctx := tangine.NewContext()
+		if err := SendAccountMail(ctx, append(tangine.Backing{in("to", to), in("token", token)}, base...)); err != nil {
 			t.Fatal(err)
 		}
 		v, _ := ctx.Get("sent")

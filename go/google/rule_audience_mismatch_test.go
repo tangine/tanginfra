@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestAudienceMismatch covers both branches of audienceMismatch.
@@ -21,7 +21,7 @@ func TestAudienceMismatch(t *testing.T) {
 		{"no aud", map[string]any{}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		ctx.Set("client-id", "app")
 		got, ev := audienceMismatch(ctx, nil)

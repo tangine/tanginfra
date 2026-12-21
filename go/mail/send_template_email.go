@@ -11,7 +11,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func sendTemplateEmail
@@ -27,16 +27,16 @@ import (
 // printable ASCII, so a CR/LF in it cannot add a header (to and from are
 // checked for CR/LF by net/smtp). It has no outputs; a missing or mistyped required input, a template
 // error or an SMTP failure is returned as an error.
-func SendTemplateEmail(ctx toulmin.Context, backing toulmin.Backing) error {
-	to, err := toulmin.Arg[string](ctx, backing, "to")
+func SendTemplateEmail(ctx tangine.Context, backing tangine.Backing) error {
+	to, err := tangine.Arg[string](ctx, backing, "to")
 	if err != nil {
 		return err
 	}
-	subject, err := toulmin.Arg[string](ctx, backing, "subject")
+	subject, err := tangine.Arg[string](ctx, backing, "subject")
 	if err != nil {
 		return err
 	}
-	templateName, err := toulmin.Arg[string](ctx, backing, "template-name")
+	templateName, err := tangine.Arg[string](ctx, backing, "template-name")
 	if err != nil {
 		return err
 	}

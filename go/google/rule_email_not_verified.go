@@ -5,12 +5,12 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // emailNotVerified rebuts googleVouches unless email-verified is exactly
 // "true".
-func emailNotVerified(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func emailNotVerified(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	if claimsFact(ctx, "email-verified") == "true" {
 		return -1, nil
 	}

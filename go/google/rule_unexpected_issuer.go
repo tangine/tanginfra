@@ -5,12 +5,12 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // unexpectedIssuer rebuts googleVouches when iss is neither
 // "accounts.google.com" nor "https://accounts.google.com".
-func unexpectedIssuer(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func unexpectedIssuer(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	if iss := claimsFact(ctx, "iss"); iss == "accounts.google.com" || iss == "https://accounts.google.com" {
 		return -1, nil
 	}

@@ -7,7 +7,7 @@ import (
 	"mime"
 	"net/smtp"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func sendEmail
@@ -21,36 +21,36 @@ import (
 // net/smtp). It has no
 // outputs; a missing or mistyped input or an SMTP failure is returned as an
 // error. net/smtp takes no context.Context, so none is used.
-func SendEmail(ctx toulmin.Context, backing toulmin.Backing) error {
-	host, err := toulmin.Arg[string](ctx, backing, "host")
+func SendEmail(ctx tangine.Context, backing tangine.Backing) error {
+	host, err := tangine.Arg[string](ctx, backing, "host")
 	if err != nil {
 		return err
 	}
-	port, err := toulmin.Arg[int64](ctx, backing, "port")
+	port, err := tangine.Arg[int64](ctx, backing, "port")
 	if err != nil {
 		return err
 	}
-	username, err := toulmin.OptArg[string](ctx, backing, "username")
+	username, err := tangine.OptArg[string](ctx, backing, "username")
 	if err != nil {
 		return err
 	}
-	password, err := toulmin.OptArg[string](ctx, backing, "password")
+	password, err := tangine.OptArg[string](ctx, backing, "password")
 	if err != nil {
 		return err
 	}
-	from, err := toulmin.Arg[string](ctx, backing, "from")
+	from, err := tangine.Arg[string](ctx, backing, "from")
 	if err != nil {
 		return err
 	}
-	to, err := toulmin.Arg[string](ctx, backing, "to")
+	to, err := tangine.Arg[string](ctx, backing, "to")
 	if err != nil {
 		return err
 	}
-	subject, err := toulmin.Arg[string](ctx, backing, "subject")
+	subject, err := tangine.Arg[string](ctx, backing, "subject")
 	if err != nil {
 		return err
 	}
-	body, err := toulmin.Arg[string](ctx, backing, "body")
+	body, err := tangine.Arg[string](ctx, backing, "body")
 	if err != nil {
 		return err
 	}

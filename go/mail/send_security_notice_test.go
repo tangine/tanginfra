@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSendSecurityNotice(t *testing.T) {
@@ -16,11 +16,11 @@ func TestSendSecurityNotice(t *testing.T) {
 	t.Setenv("SMTP_PORT", strconv.FormatInt(port, 10))
 	t.Setenv("MAIL_FROM", "sec@x.test")
 	t.Setenv("APP_BASE_URL", "")
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
-	required := toulmin.Backing{in("subject", "바뀜"), in("body", "이메일이 {{.detail}}(으)로 바뀌었습니다.\r\n보안 활동: {{.base}}/me/activity\r\n")}
-	opts := toulmin.Backing{in("detail", "n@x.test"), in("kind", "email_changed"), in("default-base-url", "http://localhost:5173")}
-	ctx := toulmin.NewContext()
-	all := append(append(toulmin.Backing{in("to", "old@x.test")}, required...), opts...)
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
+	required := tangine.Backing{in("subject", "바뀜"), in("body", "이메일이 {{.detail}}(으)로 바뀌었습니다.\r\n보안 활동: {{.base}}/me/activity\r\n")}
+	opts := tangine.Backing{in("detail", "n@x.test"), in("kind", "email_changed"), in("default-base-url", "http://localhost:5173")}
+	ctx := tangine.NewContext()
+	all := append(append(tangine.Backing{in("to", "old@x.test")}, required...), opts...)
 	if err := SendSecurityNotice(ctx, all); err != nil {
 		t.Fatal(err)
 	}
@@ -31,7 +31,7 @@ func TestSendSecurityNotice(t *testing.T) {
 		}
 	}
 	t.Setenv("SMTP_PORT", closedPort(t))
-	if err := SendSecurityNotice(ctx, append(toulmin.Backing{in("to", "")}, required...)); err != nil {
+	if err := SendSecurityNotice(ctx, append(tangine.Backing{in("to", "")}, required...)); err != nil {
 		t.Fatal(err)
 	}
 	if err := SendSecurityNotice(ctx, all); err != nil {
@@ -42,16 +42,16 @@ func TestSendSecurityNotice(t *testing.T) {
 		t.Fatal(err)
 	}
 	for i := range required {
-		if err := SendSecurityNotice(ctx, append(append(toulmin.Backing{}, required[:i]...), required[i+1:]...)); err == nil {
-			t.Fatalf("expected error without %s", required[i].(toulmin.InSpec).Name)
+		if err := SendSecurityNotice(ctx, append(append(tangine.Backing{}, required[:i]...), required[i+1:]...)); err == nil {
+			t.Fatalf("expected error without %s", required[i].(tangine.InSpec).Name)
 		}
 	}
 	for _, name := range []string{"to", "detail", "kind"} {
-		if err := SendSecurityNotice(ctx, append(toulmin.Backing{in(name, int64(1))}, required...)); err == nil {
+		if err := SendSecurityNotice(ctx, append(tangine.Backing{in(name, int64(1))}, required...)); err == nil {
 			t.Fatalf("expected type error for %s", name)
 		}
 	}
-	if err := SendSecurityNotice(ctx, toulmin.Backing{required[0], in("body", "{{")}); err == nil {
+	if err := SendSecurityNotice(ctx, tangine.Backing{required[0], in("body", "{{")}); err == nil {
 		t.Fatal("expected template error")
 	}
 }

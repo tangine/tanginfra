@@ -5,11 +5,11 @@ package google
 import (
 	stderrors "errors"
 
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
 )
 
 func rejected(err error) bool {
-	var se *toulminerrors.ServiceError
+	var se *tangineerrors.ServiceError
 	if stderrors.As(err, &se) {
 		return se.Status == 0 && se.Code == "unauthorized"
 	}

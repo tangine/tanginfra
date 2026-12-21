@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestTokenExpired covers every branch of tokenExpired: an unparsable exp
@@ -23,7 +23,7 @@ func TestTokenExpired(t *testing.T) {
 		{"past", map[string]any{"exp": "999"}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		ctx.Set("now", int64(1000))
 		got, ev := tokenExpired(ctx, nil)

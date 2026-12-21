@@ -5,18 +5,18 @@ package google
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestValidateClaimsOutput calls ValidateClaims directly on an accepted
 // tokeninfo and reads the google output it writes.
 func TestValidateClaimsOutput(t *testing.T) {
-	t.Setenv("TANGOSTD_GOOGLE_TEST_CLIENT_ID", testClientID)
-	ctx := toulmin.NewContext()
-	err := ValidateClaims(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "tokeninfo", Value: validInfo()},
-		toulmin.InSpec{Name: "client-id-env", Value: "TANGOSTD_GOOGLE_TEST_CLIENT_ID"},
-		toulmin.OutSpec{Name: "google", Path: []string{"g"}},
+	t.Setenv("TANGSTD_GOOGLE_TEST_CLIENT_ID", testClientID)
+	ctx := tangine.NewContext()
+	err := ValidateClaims(ctx, tangine.Backing{
+		tangine.InSpec{Name: "tokeninfo", Value: validInfo()},
+		tangine.InSpec{Name: "client-id-env", Value: "TANGSTD_GOOGLE_TEST_CLIENT_ID"},
+		tangine.OutSpec{Name: "google", Path: []string{"g"}},
 	})
 	if err != nil {
 		t.Fatal(err)

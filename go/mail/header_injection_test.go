@@ -7,23 +7,23 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHeaderInjection(t *testing.T) {
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
 	evil := "Hi\r\nBcc: victim@evil.test"
 
 	host, port, got := serveFakeSMTP(t)
-	base := toulmin.Backing{in("host", host), in("port", port), in("from", "a@x.test"), in("body", "b")}
-	if err := SendEmail(toulmin.NewContext(), append(base, in("to", "b@x.test"), in("subject", evil))); err != nil {
+	base := tangine.Backing{in("host", host), in("port", port), in("from", "a@x.test"), in("body", "b")}
+	if err := SendEmail(tangine.NewContext(), append(base, in("to", "b@x.test"), in("subject", evil))); err != nil {
 		t.Fatal(err)
 	}
 	msg := <-got
 	if strings.Contains(msg, "\nBcc:") || strings.HasPrefix(msg, "Bcc:") || !strings.Contains(msg, "Subject: =?utf-8?b?") {
 		t.Fatalf("SendEmail subject injected a header: %q", msg)
 	}
-	if err := SendEmail(toulmin.NewContext(), append(base, in("to", "b@x.test\r\nBcc: victim@evil.test"), in("subject", "Hi"))); err == nil {
+	if err := SendEmail(tangine.NewContext(), append(base, in("to", "b@x.test\r\nBcc: victim@evil.test"), in("subject", "Hi"))); err == nil {
 		t.Fatal("CR/LF in to: want error")
 	}
 
@@ -31,9 +31,9 @@ func TestHeaderInjection(t *testing.T) {
 	t.Setenv("SMTP_HOST", host)
 	t.Setenv("SMTP_PORT", strconv.FormatInt(port, 10))
 	t.Setenv("SMTP_FROM", "a@x.test")
-	backing := toulmin.Backing{in("to", "b@x.test"), in("subject", evil), in("template-name", "<p>{{.name}}</p>"),
+	backing := tangine.Backing{in("to", "b@x.test"), in("subject", evil), in("template-name", "<p>{{.name}}</p>"),
 		in("data", map[string]any{"name": `<a href="https://evil.test">click</a>`})}
-	if err := SendTemplateEmail(toulmin.NewContext(), backing); err != nil {
+	if err := SendTemplateEmail(tangine.NewContext(), backing); err != nil {
 		t.Fatal(err)
 	}
 	msg = <-got

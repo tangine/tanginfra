@@ -7,7 +7,7 @@ import (
 
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // checkClaims validates tokeninfo claims against clientID (empty: reject
@@ -22,7 +22,7 @@ func checkClaims(info map[string]any, clientID string) (map[string]any, error) {
 	if clientID == "" {
 		return nil, errors.New("google: client id is not configured")
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("tokeninfo", info)
 	ctx.Set("client-id", clientID)
 	ctx.Set("now", time.Now().Unix())

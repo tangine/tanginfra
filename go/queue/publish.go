@@ -5,12 +5,12 @@ package queue
 import (
 	"encoding/json"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Publish is the publish do. It serializes payload to JSON and hands it to
 // the active Backend with the delivery options. The Go context passed to the
-// backend (and to memory handlers) is toulmin.GoContext(ctx).
+// backend (and to memory handlers) is tangine.GoContext(ctx).
 //
 // Transaction: when that Go context carries a non-nil transaction set by
 // WithTx, the message is enqueued with Backend.PublishTx inside it (outbox:
@@ -29,7 +29,7 @@ import (
 // input; JSON marshal failure; the backend's error (for memory, the first
 // failing handler's error, or ErrTxUnsupported with a transaction). Publishing to a topic without subscribers is not
 // an error.
-func Publish(ctx toulmin.Context, backing toulmin.Backing) error {
+func Publish(ctx tangine.Context, backing tangine.Backing) error {
 	mu.RLock()
 	if !inited {
 		mu.RUnlock()
@@ -38,19 +38,19 @@ func Publish(ctx toulmin.Context, backing toulmin.Backing) error {
 	b := backend
 	mu.RUnlock()
 
-	topic, err := toulmin.Arg[string](ctx, backing, "topic")
+	topic, err := tangine.Arg[string](ctx, backing, "topic")
 	if err != nil {
 		return err
 	}
-	payload, err := toulmin.Arg[any](ctx, backing, "payload")
+	payload, err := tangine.Arg[any](ctx, backing, "payload")
 	if err != nil {
 		return err
 	}
-	delay, err := toulmin.OptArg[int64](ctx, backing, "delay")
+	delay, err := tangine.OptArg[int64](ctx, backing, "delay")
 	if err != nil {
 		return err
 	}
-	priority, err := toulmin.OptArg[string](ctx, backing, "priority")
+	priority, err := tangine.OptArg[string](ctx, backing, "priority")
 	if err != nil {
 		return err
 	}
@@ -63,7 +63,7 @@ func Publish(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	goCtx := toulmin.GoContext(ctx)
+	goCtx := tangine.GoContext(ctx)
 	if tx := goCtx.Value(txKey{}); tx != nil {
 		return b.PublishTx(goCtx, tx, topic, data, applyPublishOpts(opts))
 	}

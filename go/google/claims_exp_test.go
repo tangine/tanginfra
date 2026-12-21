@@ -5,7 +5,7 @@ package google
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestClaimsExp covers claimsExp on a parsable, a padded, a non-integer and a
@@ -24,7 +24,7 @@ func TestClaimsExp(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("tokeninfo", c.info)
 			exp, ok := claimsExp(ctx)
 			if exp != c.exp || ok != c.ok {

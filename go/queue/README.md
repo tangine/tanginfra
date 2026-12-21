@@ -1,6 +1,6 @@
 # queue
 
-메시지 발행/구독 런타임. ssac `pkg/queue`를 옮긴 것으로, 발행 `Publish`는 toulmin do 꼴이고 나머지(초기화·구독·폴링·트랜잭션 발행)는 Go API다.
+메시지 발행/구독 런타임. ssac `pkg/queue`를 옮긴 것으로, 발행 `Publish`는 tangine do 꼴이고 나머지(초기화·구독·폴링·트랜잭션 발행)는 Go API다.
 
 ## 개요
 
@@ -18,7 +18,7 @@
 | PublishTx | `ErrTxUnsupported` | 호출자 트랜잭션 안에서 INSERT |
 | 영속성 | 없음 | DB 저장, `status`/`processed_at` 추적 |
 
-## TANGO 함수 (`Funcs`)
+## TANGDOWN 함수 (`Funcs`)
 
 ### Publish (do)
 
@@ -31,9 +31,9 @@ payload를 JSON으로 직렬화해 활성 Backend에 발행한다.
 | `delay` | int64 | 아니오 | 전달 지연(초). memory는 무시 |
 | `priority` | string | 아니오 | `"high"` / `"normal"`(기본) / `"low"`. memory는 무시 |
 
-out 없음. Backend에 넘기는 Go context는 `toulmin.GoContext(ctx)`다.
+out 없음. Backend에 넘기는 Go context는 `tangine.GoContext(ctx)`다.
 
-트랜잭션: 그 Go context에 `WithTx`로 실은 트랜잭션(nil 아님)이 있으면 `Backend.PublishTx`로 그 트랜잭션 안에서 발행한다(outbox — 롤백하면 메시지도 사라진다). 없으면 지금처럼 `Backend.Publish`로 바로 발행한다. TANGO 문서는 늘 `Publish` 하나만 부르고, 트랜잭션은 호스트(생성 코드)가 Go context로 넘긴다. 맥락 키를 쓰지 않으므로 TANGO 입력·Usage는 그대로다.
+트랜잭션: 그 Go context에 `WithTx`로 실은 트랜잭션(nil 아님)이 있으면 `Backend.PublishTx`로 그 트랜잭션 안에서 발행한다(outbox — 롤백하면 메시지도 사라진다). 없으면 지금처럼 `Backend.Publish`로 바로 발행한다. TANGDOWN 문서는 늘 `Publish` 하나만 부르고, 트랜잭션은 호스트(생성 코드)가 Go context로 넘긴다. 맥락 키를 쓰지 않으므로 TANGDOWN 입력·Usage는 그대로다.
 
 에러(업무가 멈춘다):
 - `Init`/`SetBackend` 전 → `ErrNotInitialized`
@@ -53,7 +53,7 @@ out 없음. Backend에 넘기는 Go context는 `toulmin.GoContext(ctx)`다.
 | `Start` | `func Start(ctx context.Context) error` | 처리 시작. Backend가 `Starter`면 그 `Start`에 위임, 아니면 ctx 취소(또는 `Close`)까지 대기 |
 | `Close` | `func Close() error` | 폴링 루프 중지, `Start` 반환까지 대기, 전역 상태 해제 |
 | `PublishTx` | `func PublishTx(ctx context.Context, tx any, topic string, payload any, opts ...PublishOption) error` | 호출자 트랜잭션 안에서 발행(outbox 패턴). tx는 driver 중립(`pgx.Tx`, `*sql.Tx` 등) |
-| `WithTx` | `func WithTx(ctx context.Context, tx any) context.Context` | ctx에 호출자 트랜잭션을 실은 사본. 이 ctx를 품은 toulmin Context로 `Publish` do를 부르면 `PublishTx` 경로를 탄다. nil tx는 트랜잭션 없음 |
+| `WithTx` | `func WithTx(ctx context.Context, tx any) context.Context` | ctx에 호출자 트랜잭션을 실은 사본. 이 ctx를 품은 tangine Context로 `Publish` do를 부르면 `PublishTx` 경로를 탄다. nil tx는 트랜잭션 없음 |
 | `WithDelay` | `func WithDelay(seconds int) PublishOption` | `PublishTx` 지연 옵션 |
 | `WithPriority` | `func WithPriority(p string) PublishOption` | `PublishTx` 우선순위 옵션 |
 | `Backend` | interface `Publish`, `PublishTx` | 백엔드 포트 |
@@ -63,10 +63,10 @@ out 없음. Backend에 넘기는 Go context는 `toulmin.GoContext(ctx)`다.
 
 ### PublishTx
 
-비즈니스 트랜잭션과 같은 tx로 큐 INSERT를 한다. tx가 rollback되면 이벤트도 사라지고, commit되어야 폴링 worker에 보인다. "DB 반영 성공 + 이벤트 발행 실패" 불일치를 없애는 outbox 패턴이다. TANGO 업무 단계는 트랜잭션 객체를 다루지 않으므로 Go API로 둔다.
+비즈니스 트랜잭션과 같은 tx로 큐 INSERT를 한다. tx가 rollback되면 이벤트도 사라지고, commit되어야 폴링 worker에 보인다. "DB 반영 성공 + 이벤트 발행 실패" 불일치를 없애는 outbox 패턴이다. TANGDOWN 업무 단계는 트랜잭션 객체를 다루지 않으므로 Go API로 둔다.
 
 - memory 백엔드는 `ErrTxUnsupported` (동기 호출은 tx 의미를 보장할 수 없음).
-- TANGO에서 부르는 `Publish` do도 Go context에 `WithTx` 트랜잭션이 있으면 이 경로를 탄다(아래 예시).
+- TANGDOWN에서 부르는 `Publish` do도 Go context에 `WithTx` 트랜잭션이 있으면 이 경로를 탄다(아래 예시).
 - 옵션(`WithDelay`, `WithPriority`)은 `Publish` do의 `delay`/`priority`와 같은 뜻.
 
 ### 에러
@@ -126,16 +126,16 @@ publish → dispatch가 같은 분산 trace에 이어진다.
 
 ## 사용 예시
 
-### TANGO 업무 단계에서 발행
+### TANGDOWN 업무 단계에서 발행
 
 Go로 쓰면 생성 코드와 같은 꼴이다:
 
 ```go
-err := queue.Publish(ctx, toulmin.Backing{
-    toulmin.InSpec{Name: "topic", Value: "email.send"},
-    toulmin.InSpec{Name: "payload", Path: []string{"mail"}},
-    toulmin.InSpec{Name: "delay", Value: int64(1800)},
-    toulmin.InSpec{Name: "priority", Value: "high"},
+err := queue.Publish(ctx, tangine.Backing{
+    tangine.InSpec{Name: "topic", Value: "email.send"},
+    tangine.InSpec{Name: "payload", Path: []string{"mail"}},
+    tangine.InSpec{Name: "delay", Value: int64(1800)},
+    tangine.InSpec{Name: "priority", Value: "high"},
 })
 ```
 
@@ -156,22 +156,22 @@ if err := queue.PublishTx(ctx, tx, "order.created", struct {
 if err := tx.Commit(ctx); err != nil { return err }
 ```
 
-### TANGO `Publish` do를 트랜잭션 안에서
+### TANGDOWN `Publish` do를 트랜잭션 안에서
 
-호스트가 트랜잭션을 연 뒤 `WithTx`로 Go context에 싣고, 그 context를 품은 toulmin Context(`toulmin.GoContext`가 꺼낼 수 있는 꼴)로 업무 단계를 실행한다.
+호스트가 트랜잭션을 연 뒤 `WithTx`로 Go context에 싣고, 그 context를 품은 tangine Context(`tangine.GoContext`가 꺼낼 수 있는 꼴)로 업무 단계를 실행한다.
 
 ```go
 tx, _ := pool.Begin(reqCtx)
 defer tx.Rollback(reqCtx)
 
-ctx := hostContext{Context: queue.WithTx(reqCtx, tx), MapContext: toulmin.NewContext()}
+ctx := hostContext{Context: queue.WithTx(reqCtx, tx), MapContext: tangine.NewContext()}
 if err := endpoint(ctx, backing); err != nil { // 안의 queue.Publish → PublishTx(tx)
     return err // rollback → 메시지도 취소
 }
 if err := tx.Commit(reqCtx); err != nil { return err }
 ```
 
-`hostContext`는 `context.Context`와 `*toulmin.MapContext`를 품은 호스트 쪽 타입이다.
+`hostContext`는 `context.Context`와 `*tangine.MapContext`를 품은 호스트 쪽 타입이다.
 
 ### 구독과 처리
 

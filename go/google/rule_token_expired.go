@@ -5,12 +5,12 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // tokenExpired rebuts googleVouches when exp is at or before now (Unix
 // seconds in the context). An unparsable exp is invalidExp's to report.
-func tokenExpired(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func tokenExpired(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	exp, ok := claimsExp(ctx)
 	now, _ := ctx.Get("now")
 	if !ok || now.(int64) < exp {

@@ -5,12 +5,12 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // missingIdentity rebuts googleVouches when sub and email do not make an
 // identity (identityParts).
-func missingIdentity(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func missingIdentity(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	if _, _, _, ok := identityParts(claimsFact(ctx, "sub"), claimsFact(ctx, "email")); ok {
 		return -1, nil
 	}

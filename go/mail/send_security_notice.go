@@ -3,7 +3,7 @@
 package mail
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // SendSecurityNotice is a do for security notices that carry no token (e.g.
@@ -13,20 +13,20 @@ import (
 // label), default-from and default-base-url. SMTP settings are those of
 // SendAccountMail. It has no outputs; a delivery failure is only logged. A
 // missing or mistyped required input or a template error is an error.
-func SendSecurityNotice(ctx toulmin.Context, backing toulmin.Backing) error {
-	to, err := toulmin.OptArg[string](ctx, backing, "to")
+func SendSecurityNotice(ctx tangine.Context, backing tangine.Backing) error {
+	to, err := tangine.OptArg[string](ctx, backing, "to")
 	if err != nil {
 		return err
 	}
-	subject, err := toulmin.Arg[string](ctx, backing, "subject")
+	subject, err := tangine.Arg[string](ctx, backing, "subject")
 	if err != nil {
 		return err
 	}
-	src, err := toulmin.Arg[string](ctx, backing, "body")
+	src, err := tangine.Arg[string](ctx, backing, "body")
 	if err != nil {
 		return err
 	}
-	detail, err := toulmin.OptArg[string](ctx, backing, "detail")
+	detail, err := tangine.OptArg[string](ctx, backing, "detail")
 	if err != nil {
 		return err
 	}

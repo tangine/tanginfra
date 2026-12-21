@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestInvalidExp covers both branches of invalidExp.
@@ -21,7 +21,7 @@ func TestInvalidExp(t *testing.T) {
 		{"missing exp", map[string]any{}, 1},
 	}
 	for _, c := range cases {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("tokeninfo", c.info)
 		got, ev := invalidExp(ctx, nil)
 		want := "<nil>"

@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // claimsExp parses the tokeninfo exp claim (Unix seconds as a string,
 // spaces trimmed). ok is false when it does not parse.
-func claimsExp(ctx toulmin.Context) (exp int64, ok bool) {
+func claimsExp(ctx tangine.Context) (exp int64, ok bool) {
 	exp, err := strconv.ParseInt(strings.TrimSpace(claimsFact(ctx, "exp")), 10, 64)
 	return exp, err == nil
 }

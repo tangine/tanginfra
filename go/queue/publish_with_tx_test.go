@@ -7,13 +7,13 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestPublishWithTx(t *testing.T) {
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
-	backing := toulmin.Backing{in("topic", "order.created"), in("payload", 7), in("delay", int64(5)), in("priority", "high")}
-	txCtx := goContext{WithTx(context.Background(), "tx1"), toulmin.NewContext()}
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
+	backing := tangine.Backing{in("topic", "order.created"), in("payload", 7), in("delay", int64(5)), in("priority", "high")}
+	txCtx := goContext{WithTx(context.Background(), "tx1"), tangine.NewContext()}
 	Close()
 	defer Close()
 
@@ -27,7 +27,7 @@ func TestPublishWithTx(t *testing.T) {
 	if err := Publish(txCtx, backing); !errors.Is(err, ErrTxUnsupported) || delivered != 0 {
 		t.Fatalf("memory with tx: err=%v delivered=%d", err, delivered)
 	}
-	noTx := goContext{WithTx(context.Background(), nil), toulmin.NewContext()}
+	noTx := goContext{WithTx(context.Background(), nil), tangine.NewContext()}
 	if err := Publish(noTx, backing); err != nil || delivered != 1 {
 		t.Fatalf("memory nil tx: err=%v delivered=%d", err, delivered)
 	}
@@ -44,8 +44,8 @@ func TestPublishWithTx(t *testing.T) {
 	}
 	fb2 := &fakeBackend{}
 	SetBackend(fb2)
-	if err := Publish(toulmin.NewContext(), backing); err != nil || fb2.tx != nil || fb2.data != "7" {
-		t.Fatalf("plain toulmin Context: %v %+v", err, fb2)
+	if err := Publish(tangine.NewContext(), backing); err != nil || fb2.tx != nil || fb2.data != "7" {
+		t.Fatalf("plain tangine Context: %v %+v", err, fb2)
 	}
 	fb2.err = errors.New("tx down")
 	if err := Publish(txCtx, backing); !errors.Is(err, fb2.err) || fb2.tx != "tx1" {

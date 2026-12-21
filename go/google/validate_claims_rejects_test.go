@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestValidateClaimsRejects(t *testing.T) {
-	t.Setenv("TANGOSTD_GOOGLE_TEST_CLIENT_ID", testClientID)
+	t.Setenv("TANGSTD_GOOGLE_TEST_CLIENT_ID", testClientID)
 	cases := map[string]func(map[string]any){
 		"wrong audience":       func(m map[string]any) { m["aud"] = "other.apps.googleusercontent.com" },
 		"empty audience":       func(m map[string]any) { m["aud"] = "" },
@@ -39,17 +39,17 @@ func TestValidateClaimsRejects(t *testing.T) {
 			t.Fatalf("%s: got %v, want unauthorized", name, err)
 		}
 	}
-	t.Setenv("TANGOSTD_GOOGLE_TEST_CLIENT_ID", "")
+	t.Setenv("TANGSTD_GOOGLE_TEST_CLIENT_ID", "")
 	info := validInfo()
 	info["aud"] = ""
 	if _, err := validate(t, info); !rejected(err) {
 		t.Fatalf("unset client id must reject even an empty aud, got %v", err)
 	}
-	ctx := toulmin.NewContext()
-	for _, backing := range []toulmin.Backing{
-		{toulmin.InSpec{Name: "client-id-env", Value: "X"}},
-		{toulmin.InSpec{Name: "tokeninfo", Value: validInfo()}},
-		{toulmin.InSpec{Name: "tokeninfo", Value: "x"}, toulmin.InSpec{Name: "client-id-env", Value: "X"}},
+	ctx := tangine.NewContext()
+	for _, backing := range []tangine.Backing{
+		{tangine.InSpec{Name: "client-id-env", Value: "X"}},
+		{tangine.InSpec{Name: "tokeninfo", Value: validInfo()}},
+		{tangine.InSpec{Name: "tokeninfo", Value: "x"}, tangine.InSpec{Name: "client-id-env", Value: "X"}},
 	} {
 		if err := ValidateClaims(ctx, backing); err == nil || rejected(err) {
 			t.Fatalf("input error must be a plain error, got %v", err)

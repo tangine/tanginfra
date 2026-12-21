@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestCheckClaims covers checkClaims' accepting path (name kept, name
@@ -32,9 +32,9 @@ func TestCheckClaims(t *testing.T) {
 		t.Errorf("long name: (%v, %v), want 100 runes", got, err)
 	}
 
-	ok := func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }
-	no := func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }
-	cyclic := toulmin.NewGraph("cyclic")
+	ok := func(tangine.Context, tangine.Backing) (float64, any) { return 1, nil }
+	no := func(tangine.Context, tangine.Backing) (float64, any) { return 1, nil }
+	cyclic := tangine.NewGraph("cyclic")
 	a, b := cyclic.Rule(ok), cyclic.Counter(no)
 	a.Attacks(b)
 	b.Attacks(a)

@@ -8,7 +8,7 @@ import (
 )
 
 func TestValidateClaims(t *testing.T) {
-	t.Setenv("TANGOSTD_GOOGLE_TEST_CLIENT_ID", " "+testClientID+" ")
+	t.Setenv("TANGSTD_GOOGLE_TEST_CLIENT_ID", " "+testClientID+" ")
 	for _, iss := range []string{"accounts.google.com", "https://accounts.google.com"} {
 		info := validInfo()
 		info["iss"] = iss

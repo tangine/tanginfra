@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // FetchTokeninfo is a do. Inputs: id-token (from Google Identity Services)
@@ -20,23 +20,23 @@ import (
 // A malformed token or a failed lookup is an unauthorized errors.ServiceError; a
 // missing or mistyped input is a plain error. The request uses the Init
 // client and a 5-second timeout.
-func FetchTokeninfo(ctx toulmin.Context, backing toulmin.Backing) error {
-	token, err := toulmin.Arg[string](ctx, backing, "id-token")
+func FetchTokeninfo(ctx tangine.Context, backing tangine.Backing) error {
+	token, err := tangine.Arg[string](ctx, backing, "id-token")
 	if err != nil {
 		return err
 	}
-	envName, err := toulmin.OptArg[string](ctx, backing, "base-url-env")
+	envName, err := tangine.OptArg[string](ctx, backing, "base-url-env")
 	if err != nil {
 		return err
 	}
 	if !isJWTShape(token) {
-		return &toulminerrors.ServiceError{Code: "unauthorized", Cause: fmt.Errorf("google id token: malformed")}
+		return &tangineerrors.ServiceError{Code: "unauthorized", Cause: fmt.Errorf("google id token: malformed")}
 	}
-	c, cancel := context.WithTimeout(toulmin.GoContext(ctx), requestTimeout)
+	c, cancel := context.WithTimeout(tangine.GoContext(ctx), requestTimeout)
 	defer cancel()
 	info, err := getTokeninfo(c, baseURL(envName), token)
 	if err != nil {
-		return &toulminerrors.ServiceError{Code: "unauthorized", Cause: err}
+		return &tangineerrors.ServiceError{Code: "unauthorized", Cause: err}
 	}
 	return backing.Set(ctx, "tokeninfo", map[string]any{
 		"iss":            info.Iss,

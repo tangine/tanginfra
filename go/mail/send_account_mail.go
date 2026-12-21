@@ -5,7 +5,7 @@ package mail
 import (
 	"net/url"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // SendAccountMail is a do for account token mail. Inputs: to and token
@@ -19,24 +19,24 @@ import (
 // SMTP_USERNAME and SMTP_PASSWORD. It always writes accepted = true: a
 // delivery failure is only logged. A missing or mistyped required input or
 // a template error is an error.
-func SendAccountMail(ctx toulmin.Context, backing toulmin.Backing) error {
-	to, err := toulmin.OptArg[string](ctx, backing, "to")
+func SendAccountMail(ctx tangine.Context, backing tangine.Backing) error {
+	to, err := tangine.OptArg[string](ctx, backing, "to")
 	if err != nil {
 		return err
 	}
-	token, err := toulmin.OptArg[string](ctx, backing, "token")
+	token, err := tangine.OptArg[string](ctx, backing, "token")
 	if err != nil {
 		return err
 	}
-	subject, err := toulmin.Arg[string](ctx, backing, "subject")
+	subject, err := tangine.Arg[string](ctx, backing, "subject")
 	if err != nil {
 		return err
 	}
-	linkPath, err := toulmin.Arg[string](ctx, backing, "link-path")
+	linkPath, err := tangine.Arg[string](ctx, backing, "link-path")
 	if err != nil {
 		return err
 	}
-	src, err := toulmin.Arg[string](ctx, backing, "body")
+	src, err := tangine.Arg[string](ctx, backing, "body")
 	if err != nil {
 		return err
 	}

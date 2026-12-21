@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestFetchTokeninfoErrors(t *testing.T) {
-	ctx := toulmin.NewContext()
-	tok := func(s string) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "id-token", Value: s}} }
+	ctx := tangine.NewContext()
+	tok := func(s string) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "id-token", Value: s}} }
 	seen := fakeGoogle(t, 200, `{}`)
 	for _, bad := range []string{"", "abc", "a.b", "a.b.c.d", "a..c", "a.b.c&aud=x", "a.b.c#x", "a b.c.d", "가.나.다", strings.Repeat("a", 4095) + ".b.c"} {
 		if err := FetchTokeninfo(ctx, tok(bad)); !rejected(err) {
@@ -35,15 +35,15 @@ func TestFetchTokeninfoErrors(t *testing.T) {
 	if err := FetchTokeninfo(ctx, tok("a.b.c")); !rejected(err) {
 		t.Fatalf("transport error: got %v", err)
 	}
-	t.Setenv("TANGOSTD_GOOGLE_TEST_BASE", "http://[::1")
-	if err := FetchTokeninfo(ctx, append(tok("a.b.c"), toulmin.InSpec{Name: "base-url-env", Value: "TANGOSTD_GOOGLE_TEST_BASE"})); !rejected(err) {
+	t.Setenv("TANGSTD_GOOGLE_TEST_BASE", "http://[::1")
+	if err := FetchTokeninfo(ctx, append(tok("a.b.c"), tangine.InSpec{Name: "base-url-env", Value: "TANGSTD_GOOGLE_TEST_BASE"})); !rejected(err) {
 		t.Fatalf("bad base url: got %v", err)
 	}
 	fakeGoogle(t, 200, `{}`)
-	if err := FetchTokeninfo(ctx, append(tok("a.b.c"), toulmin.OutSpec{Name: "tokeninfo"})); err == nil {
+	if err := FetchTokeninfo(ctx, append(tok("a.b.c"), tangine.OutSpec{Name: "tokeninfo"})); err == nil {
 		t.Fatal("expected output error")
 	}
-	for _, backing := range []toulmin.Backing{{}, tok("a.b.c")[:0], append(tok("a.b.c"), toulmin.InSpec{Name: "base-url-env", Value: int64(1)})} {
+	for _, backing := range []tangine.Backing{{}, tok("a.b.c")[:0], append(tok("a.b.c"), tangine.InSpec{Name: "base-url-env", Value: int64(1)})} {
 		if err := FetchTokeninfo(ctx, backing); err == nil || rejected(err) {
 			t.Fatalf("input error must be a plain error, got %v", err)
 		}

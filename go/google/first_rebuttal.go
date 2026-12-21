@@ -5,13 +5,13 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // firstRebuttal returns the evidence error of the first activated counter in
 // trace (trace entries follow declaration order), or a generic rejection
 // when none carries an error.
-func firstRebuttal(trace []toulmin.TraceEntry) error {
+func firstRebuttal(trace []tangine.TraceEntry) error {
 	for _, e := range trace {
 		if err, ok := e.Evidence.(error); ok && e.Role == "counter" && e.Activated {
 			return err

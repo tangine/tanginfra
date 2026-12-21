@@ -1,11 +1,11 @@
 //ff:type feature=mail type=model
-//ff:what Funcs — the mail package's TANGO-callable functions (SendEmail, SendTemplateEmail, SendAccountMail, SendSecurityNotice)
+//ff:what Funcs — the mail package's TANGDOWN-callable functions (SendEmail, SendTemplateEmail, SendAccountMail, SendSecurityNotice)
 package mail
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"SendEmail": {Fn: SendEmail, Usage: `
 in:
   host: string

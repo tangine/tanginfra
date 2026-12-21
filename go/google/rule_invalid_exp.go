@@ -5,11 +5,11 @@ package google
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // invalidExp rebuts googleVouches when the exp claim is not an integer.
-func invalidExp(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func invalidExp(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	if _, ok := claimsExp(ctx); ok {
 		return -1, nil
 	}

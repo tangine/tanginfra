@@ -5,16 +5,16 @@ package google
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func validate(t *testing.T, info map[string]any) (map[string]any, error) {
 	t.Helper()
-	ctx := toulmin.NewContext()
-	err := ValidateClaims(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "tokeninfo", Value: info},
-		toulmin.InSpec{Name: "client-id-env", Value: "TANGOSTD_GOOGLE_TEST_CLIENT_ID"},
-		toulmin.OutSpec{Name: "google", Path: []string{"g"}},
+	ctx := tangine.NewContext()
+	err := ValidateClaims(ctx, tangine.Backing{
+		tangine.InSpec{Name: "tokeninfo", Value: info},
+		tangine.InSpec{Name: "client-id-env", Value: "TANGSTD_GOOGLE_TEST_CLIENT_ID"},
+		tangine.OutSpec{Name: "google", Path: []string{"g"}},
 	})
 	g, _ := ctx.Get("g")
 	m, _ := g.(map[string]any)
