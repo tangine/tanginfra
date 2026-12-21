@@ -1,5 +1,7 @@
 # tangoinfra
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangoinfra/releases)
+
 TANGO 업무에서 Google 계정 정보를 확인하고 메일을 보내거나 작업을 큐에 넣는 Go 라이브러리다.
 
 ## 설치와 확인
