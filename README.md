@@ -32,6 +32,10 @@ Go에서 가져올 때는 `github.com/toulminhq/tangoinfra/go/config`처럼 패�
 2. {tokeninfo: 맥락["info"], client-id-env: "GOOGLE_CLIENT_ID"} 로 `google`.`ValidateClaims` 해서 {google: 맥락["google"]} 에 쓴다
 ```
 
+## 기여자
+
+[박준우](https://github.com/park-jun-woo)가 설계와 개발을 주도하고, [OpenAI Codex](https://github.com/codex)가 구현과 문서 작성에 참여했다.
+
 ## 라이선스
 
 [MIT](LICENSE)로 배포한다. 출처와 의존성 고지는 [NOTICE](NOTICE)에 정리했다.
