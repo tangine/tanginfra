@@ -5,7 +5,7 @@ package google
 import (
 	stderrors "errors"
 
-	tangineerrors "github.com/tangine/tangstd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 )
 
 func rejected(err error) bool {
